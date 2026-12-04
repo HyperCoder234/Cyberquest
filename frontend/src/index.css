@@ -1,0 +1,290 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   CYBERQUEST — PREMIUM LIGHT DESIGN SYSTEM
+========================================= */
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  color: #172033;
+  background: #f6f7fc;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --cq-primary: #635bff;
+  --cq-primary-dark: #5145e5;
+  --cq-secondary: #06b6d4;
+
+  --cq-background: #f6f7fc;
+  --cq-surface: #ffffff;
+  --cq-surface-soft: #f0efff;
+
+  --cq-text: #172033;
+  --cq-muted: #778198;
+
+  --cq-border: #e8eaf2;
+
+  --cq-success: #10b981;
+  --cq-warning: #f59e0b;
+  --cq-danger: #ef4444;
+
+  --cq-shadow: 0 8px 30px rgba(31, 41, 91, 0.06);
+  --cq-shadow-hover: 0 16px 40px rgba(99, 91, 255, 0.12);
+}
+
+/* =========================================
+   BASE RESET
+   Keep reset inside Tailwind base layer.
+========================================= */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #c4c7e8 #f6f7fc;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+
+    background: var(--cq-background);
+    color: var(--cq-text);
+
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: rgba(99, 91, 255, 0.2);
+    color: #3730a3;
+  }
+}
+
+/* =========================================
+   ROOT LAYOUT
+========================================= */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f6f7fc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4c7e8;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #938df5;
+}
+
+/* =========================================
+   FOCUS ACCESSIBILITY
+========================================= */
+
+input:focus,
+textarea:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--cq-primary);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   REUSABLE SURFACES
+========================================= */
+
+.cq-card {
+  background: var(--cq-surface);
+  border: 1px solid var(--cq-border);
+  border-radius: 20px;
+  box-shadow: var(--cq-shadow);
+
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    border-color 250ms ease;
+}
+
+.cq-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--cq-shadow-hover);
+}
+
+/* =========================================
+   GRADIENT TEXT
+========================================= */
+
+.cq-gradient-text {
+  background: linear-gradient(
+    110deg,
+    #635bff 0%,
+    #06b6d4 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* =========================================
+   GRADIENT BUTTON
+========================================= */
+
+.cq-gradient-button {
+  color: #ffffff;
+
+  background: linear-gradient(
+    110deg,
+    #635bff,
+    #8175ff
+  );
+
+  border-radius: 12px;
+
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    filter 200ms ease;
+
+  box-shadow: 0 6px 18px rgba(99, 91, 255, 0.2);
+}
+
+.cq-gradient-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 10px 25px rgba(99, 91, 255, 0.28);
+}
+
+/* =========================================
+   PAGE BACKGROUND
+========================================= */
+
+.cq-page-background {
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(99, 91, 255, 0.07),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(6, 182, 212, 0.06),
+      transparent 25%
+    ),
+    #f6f7fc;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes cq-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cq-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.65;
+  }
+}
+
+.cq-fade-up {
+  animation: cq-fade-up 500ms ease both;
+}
+
+.cq-pulse {
+  animation: cq-pulse 2s ease-in-out infinite;
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 640px) {
+  body {
+    font-size: 14px;
+  }
+}
